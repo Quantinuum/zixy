@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING
 
 from zixy._zixy import Modes
 from zixy.container.strings import Strings as BaseStrings
+from zixy.fermion._string import String  # noqa: TC001 (runtime type hints)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -28,7 +29,6 @@ if TYPE_CHECKING:
 
     from zixy._zixy import FermionArray
     from zixy.container.string import String as BaseString
-    from zixy.fermion._string import String
     from zixy.fermion._string_set import StringSet
 
 

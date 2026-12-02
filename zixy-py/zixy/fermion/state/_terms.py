@@ -26,13 +26,19 @@ from zixy.container.data import TermData
 from zixy.container.terms import NumericTerms
 from zixy.fermion._terms import Terms as FermionTerms
 from zixy.fermion.state._string import ElemT, ImplT, SpecT, StringSpec
-from zixy.fermion.state._term import ComplexSignTerm, ComplexTerm, RealTerm, SignTerm, SymbolicTerm
+from zixy.fermion.state._term import (
+    ComplexSignTerm,
+    ComplexTerm,
+    RealTerm,
+    SignTerm,
+    SymbolicTerm,
+    Term,  # noqa: TC001 (runtime type hints)
+)
 
 if TYPE_CHECKING:
     from sympy import Symbol
 
     from zixy.container.coeff import Number
-    from zixy.fermion.state._term import Term
 
 
 class Terms[C: (float, complex, Sign, ComplexSign, Expr)](FermionTerms[ImplT, SpecT, C, ElemT]):

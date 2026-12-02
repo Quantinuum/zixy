@@ -34,6 +34,7 @@ from zixy.qubit.operator._term import (
     RealTerm,
     SignTerm,
     SymbolicTerm,
+    Term,  # noqa: TC001 (runtime type hints)
 )
 
 if TYPE_CHECKING:
@@ -44,7 +45,6 @@ if TYPE_CHECKING:
     from zixy._zixy import Qubits, SymplecticPart
     from zixy.container.coeff import Number
     from zixy.qubit.clifford import GateList
-    from zixy.qubit.operator._term import Term
 
 
 class Terms[C: (float, complex, Sign, ComplexSign, Expr)](

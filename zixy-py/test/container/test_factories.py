@@ -1,5 +1,7 @@
 """Factories distinguish storage adoption, independent allocation, and shared views."""
 
+from typing import get_type_hints
+
 import numpy as np
 import pytest
 from sympy import Symbol
@@ -19,6 +21,13 @@ from zixy.container.coeffs import (
     SymbolicCoeffs,
 )
 from zixy.container.term_set import TermSet
+
+
+@pytest.mark.parametrize("family", [zqo, zqs, zfog, zfon, zfs], ids=lambda family: family.__name__)
+def test_factory_type_hints_resolve(family):
+    assert "string_type" in get_type_hints(family.Strings)
+    assert "strings_type" in get_type_hints(family.StringSet)
+    assert "term_type" in get_type_hints(family.RealTerms)
 
 
 @pytest.fixture(params=[zqo, zqs, zfog, zfon, zfs], ids=lambda family: family.__name__)

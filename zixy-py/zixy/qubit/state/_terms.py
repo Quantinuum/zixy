@@ -26,13 +26,19 @@ from zixy.container.data import TermData
 from zixy.container.terms import NumericTerms
 from zixy.qubit._terms import Terms as TermsBase
 from zixy.qubit.state._string import StringSpec
-from zixy.qubit.state._term import ComplexSignTerm, ComplexTerm, RealTerm, SignTerm, SymbolicTerm
+from zixy.qubit.state._term import (
+    ComplexSignTerm,
+    ComplexTerm,
+    RealTerm,
+    SignTerm,
+    SymbolicTerm,
+    Term,  # noqa: TC001 (runtime type hints)
+)
 
 if TYPE_CHECKING:
     from sympy import Symbol
 
     from zixy.container.coeff import Number
-    from zixy.qubit.state._term import Term
 
 
 class Terms[C: (float, complex, Sign, ComplexSign, Expr)](

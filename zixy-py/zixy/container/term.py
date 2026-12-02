@@ -22,9 +22,11 @@ from sympy import Expr
 
 from zixy.container.base import Representable, ViewableItem
 from zixy.container.coeff import ComplexSign, Sign, convert, typesafe_mul, unit
+from zixy.container.coeffs import Coeffs  # noqa: TC001 (runtime type hints)
 from zixy.container.data import TermData, _TermData
 from zixy.container.serialization import SerializableContainer, check_schema_version
 from zixy.container.string import String
+from zixy.container.strings import Strings  # noqa: TC001 (runtime type hints)
 from zixy.container.utils import _coeffs_from_str, _parse_term_str
 from zixy.utils import classproperty, slice_index
 
@@ -32,9 +34,7 @@ if TYPE_CHECKING:
     from zixy._zixy import ImplArray
     from zixy.container.base import _HasStringsType, _HasStringType
     from zixy.container.coeff import Coeff
-    from zixy.container.coeffs import Coeffs
     from zixy.container.serialization import SerializedContainer
-    from zixy.container.strings import Strings
 
 type _AnyCoeffTerm[ImplT: ImplArray, SpecT] = (
     Term[ImplT, SpecT, float]

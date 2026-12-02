@@ -20,13 +20,13 @@ from typing import TYPE_CHECKING, Any, Self
 
 from zixy._zixy import Qubits
 from zixy.container.strings import Strings as BaseStrings
+from zixy.qubit._string import String  # noqa: TC001 (runtime type hints)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
     from zixy._zixy import QubitArray
     from zixy.container.string import String as BaseString
-    from zixy.qubit._string import String
 
 
 class Strings[ImplT: QubitArray[Any, Any], SpecT, ElemT](BaseStrings[ImplT, SpecT]):

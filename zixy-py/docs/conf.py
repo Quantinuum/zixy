@@ -6,12 +6,13 @@
 
 import sys
 from datetime import datetime
-from typing import Any
-
-from sphinx import addnodes
 
 # Alias needed here to prevent naming clash with something else sphinx is doing.
 from importlib.metadata import version as check_version
+
+from docutils import nodes
+from sphinx import addnodes
+from sphinx_autodoc_typehints import resolve_type_guarded_imports
 
 # Checking the version used in the Python environment means that pyproject.toml
 #  serves as the single source of truth for the version of zixy.
@@ -93,8 +94,36 @@ intersphinx_mapping = {
 }
 
 
+def resolve_factory_returns(doctree):
+    """Show the concrete return type configured by each container family."""
+    factories = {
+        "new_string": "string_type",
+        "new_term": "term_type",
+        "to_strings": "strings_type",
+        "to_terms": "terms_type",
+    }
+    for signature in doctree.findall(addnodes.desc_signature):
+        member = signature.get("fullname", "").rsplit(".", 1)[-1]
+        if member not in factories:
+            continue
+        module = sys.modules.get(signature.get("module"))
+        cls = getattr(module, signature.get("class", ""), None)
+        result = getattr(cls, factories[member], None)
+        if not isinstance(result, type):
+            continue
+        for annotation in signature.findall(addnodes.desc_returns):
+            ref = addnodes.pending_xref(
+                refdomain="py",
+                reftype="class",
+                reftarget=f"{result.__module__}.{result.__qualname__}",
+            )
+            ref += nodes.Text(result.__name__)
+            annotation[:] = [ref]
+
+
 def resolve_imported_types(app, doctree):
     """Resolve short type references using the documenting module's imports."""
+    resolve_factory_returns(doctree)
     for node in doctree.findall(addnodes.pending_xref):
         target = node.get("reftarget", "")
         if node.get("refdomain") != "py" or "." in target:
@@ -104,13 +133,20 @@ def resolve_imported_types(app, doctree):
         signature = node.parent
         while signature is not None and not isinstance(signature, addnodes.desc_signature):
             signature = signature.parent
-        if signature is not None and (cls := getattr(module, signature.get("class", ""), None)):
+        cls = getattr(module, signature.get("class", ""), None) if signature is not None else None
+        if isinstance(cls, type):
             member = signature.get("fullname", "").rsplit(".", 1)[-1]
             for base in cls.__mro__:
                 if member in vars(base):
                     module = sys.modules[base.__module__]
                     break
         obj = getattr(module, target, None)
+        # A concrete family specialises the container types in inherited signatures.
+        if isinstance(cls, type) and isinstance(obj, type):
+            family = sys.modules.get(cls.__module__.rpartition(".")[0])
+            concrete = getattr(family, target, None)
+            if isinstance(concrete, type) and issubclass(concrete, obj):
+                obj = concrete
         if (
             isinstance(obj, type)
             and obj.__module__.startswith("zixy.")
@@ -119,6 +155,13 @@ def resolve_imported_types(app, doctree):
             node["reftarget"] = f"{obj.__module__}.{obj.__qualname__}"
 
 
+def resolve_signature_imports(app, obj, bound_method):
+    """Make guarded annotation imports available before autodoc formats the signature."""
+    if (getattr(obj, "__module__", None) or "").startswith("zixy."):
+        resolve_type_guarded_imports(app.config.autodoc_mock_imports, obj)
+
+
 def setup(app):
     """Resolve imported types before Sphinx searches for cross-reference targets."""
+    app.connect("autodoc-before-process-signature", resolve_signature_imports)
     app.connect("doctree-read", resolve_imported_types)

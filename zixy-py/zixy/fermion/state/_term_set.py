@@ -16,8 +16,6 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 from sympy import Expr
 
 from zixy.container.coeff import ComplexSign, Sign
@@ -29,10 +27,8 @@ from zixy.fermion.state._terms import (
     RealTerms,
     SignTerms,
     SymbolicTerms,
+    Terms,  # noqa: TC001 (runtime type hints)
 )
-
-if TYPE_CHECKING:
-    from zixy.fermion.state._terms import Terms
 
 
 class TermSet[C: (float, complex, Sign, ComplexSign, Expr)](FermionTermSet[ImplT, SpecT, C, ElemT]):

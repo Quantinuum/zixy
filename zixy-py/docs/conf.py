@@ -129,24 +129,23 @@ def resolve_imported_types(app, doctree):
         if node.get("refdomain") != "py" or "." in target:
             continue
         module = sys.modules.get(node.get("py:module"))
-        # Inherited signatures use the globals of the module defining the method.
-        signature = node.parent
-        while signature is not None and not isinstance(signature, addnodes.desc_signature):
-            signature = signature.parent
-        cls = getattr(module, signature.get("class", ""), None) if signature is not None else None
-        if isinstance(cls, type):
+        obj = getattr(module, target, None)
+        if obj is None:
+            # An inherited signature can use a name imported only by its defining module.
+            signature = node.parent
+            while signature is not None and not isinstance(signature, addnodes.desc_signature):
+                signature = signature.parent
+            if signature is None:
+                continue
+            cls = getattr(module, signature.get("class", ""), None)
+            if not isinstance(cls, type):
+                continue
             member = signature.get("fullname", "").rsplit(".", 1)[-1]
             for base in cls.__mro__:
                 if member in vars(base):
                     module = sys.modules[base.__module__]
+                    obj = getattr(module, target, None)
                     break
-        obj = getattr(module, target, None)
-        # A concrete family specialises the container types in inherited signatures.
-        if isinstance(cls, type) and isinstance(obj, type):
-            family = sys.modules.get(cls.__module__.rpartition(".")[0])
-            concrete = getattr(family, target, None)
-            if isinstance(concrete, type) and issubclass(concrete, obj):
-                obj = concrete
         if (
             isinstance(obj, type)
             and obj.__module__.startswith("zixy.")

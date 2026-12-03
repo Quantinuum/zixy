@@ -19,10 +19,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from zixy.fermion._string_set import StringSet as FermionStringSet
+from zixy.fermion.operator._strings import Strings  # noqa: TC001 (runtime type hints)
 
 if TYPE_CHECKING:
     from zixy._zixy import FermionArray
-    from zixy.fermion.operator._strings import Strings
 
 
 class StringSet[ImplT: FermionArray, SpecT, ElemT](FermionStringSet[ImplT, SpecT, ElemT]):

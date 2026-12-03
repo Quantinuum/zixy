@@ -29,13 +29,13 @@ from zixy.fermion.operator.normal._terms import (
     RealTerms,
     SignTerms,
     SymbolicTerms,
+    Terms,  # noqa: TC001 (runtime type hints)
 )
 
 if TYPE_CHECKING:
     from sympy import Symbol
 
     from zixy.container.coeff import Number
-    from zixy.fermion.operator.normal._terms import Terms
 
 
 class TermSet[C: (float, complex, Sign, ComplexSign, Expr)](

@@ -34,6 +34,7 @@ from zixy.fermion.operator.general._term import (
     RealTerm,
     SignTerm,
     SymbolicTerm,
+    Term,  # noqa: TC001 (runtime type hints)
     _max_string_len_from_source,
 )
 
@@ -45,7 +46,6 @@ if TYPE_CHECKING:
     from zixy._zixy import Modes
     from zixy.container.coeff import Number
     from zixy.container.term import Term as TermBase, TermSpecT
-    from zixy.fermion.operator.general._term import Term
 
 
 class Terms[C: (float, complex, Sign, ComplexSign, Expr)](OperatorTerms[ImplT, SpecT, C, ElemT]):

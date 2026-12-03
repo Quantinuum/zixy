@@ -24,6 +24,7 @@ from zixy._zixy import Modes  # noqa: TC001 (required for sphinx)
 from zixy.container.coeff import ComplexSign, Sign
 from zixy.container.data import TermData
 from zixy.container.terms import Terms as TermsBase
+from zixy.fermion._term import Term  # noqa: TC001 (runtime type hints)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -31,7 +32,6 @@ if TYPE_CHECKING:
 
     from zixy._zixy import FermionArray
     from zixy.container.term import TermSpecT
-    from zixy.fermion._term import Term
 
 
 class Terms[ImplT: FermionArray, SpecT, C: (float, complex, Sign, ComplexSign, Expr), ElemT](

@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING
 
 from zixy._zixy import Modes
 from zixy.container.string_set import StringSet as BaseStringSet
+from zixy.fermion._strings import Strings  # noqa: TC001 (runtime type hints)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -27,7 +28,6 @@ if TYPE_CHECKING:
 
     from zixy._zixy import FermionArray
     from zixy.container.string import String as BaseString
-    from zixy.fermion._strings import Strings
 
 
 class StringSet[ImplT: FermionArray, SpecT, ElemT](BaseStringSet[ImplT, SpecT]):

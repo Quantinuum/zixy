@@ -22,10 +22,10 @@ from sympy import Expr
 
 from zixy.container.coeff import ComplexSign, Sign
 from zixy.fermion._term_set import TermSet as FermionTermSet
+from zixy.fermion.operator._terms import Terms  # noqa: TC001 (runtime type hints)
 
 if TYPE_CHECKING:
     from zixy._zixy import FermionArray
-    from zixy.fermion.operator._terms import Terms
 
 
 class TermSet[ImplT: FermionArray, SpecT, C: (float, complex, Sign, ComplexSign, Expr), ElemT](

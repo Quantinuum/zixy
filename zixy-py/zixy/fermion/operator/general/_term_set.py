@@ -33,6 +33,7 @@ from zixy.fermion.operator.general._terms import (
     RealTerms,
     SignTerms,
     SymbolicTerms,
+    Terms,  # noqa: TC001 (runtime type hints)
 )
 
 if TYPE_CHECKING:
@@ -43,7 +44,6 @@ if TYPE_CHECKING:
     from zixy._zixy import Modes
     from zixy.container.coeff import Number
     from zixy.container.term import Term as TermBase, TermSpecT
-    from zixy.fermion.operator.general._terms import Terms
 
 
 class TermSet[C: (float, complex, Sign, ComplexSign, Expr)](

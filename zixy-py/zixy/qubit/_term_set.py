@@ -24,6 +24,7 @@ from zixy._zixy import Qubits  # noqa: TC001 (required for sphinx)
 from zixy.container.coeff import ComplexSign, Sign
 from zixy.container.term_set import TermSet as TermSetBase
 from zixy.qubit._string import _check_qubits_compatibility
+from zixy.qubit._terms import Terms  # noqa: TC001 (runtime type hints)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -32,7 +33,6 @@ if TYPE_CHECKING:
     from zixy._zixy import QubitArray
     from zixy.container.string import String as BaseString
     from zixy.container.term import Term as TermBase, TermSpecT
-    from zixy.qubit._terms import Terms
 
 
 class TermSet[

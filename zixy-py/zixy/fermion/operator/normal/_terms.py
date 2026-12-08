@@ -34,6 +34,7 @@ from zixy.fermion.operator.normal._term import (
     SymbolicTerm,
     Term,  # noqa: TC001 (runtime type hints)
 )
+from zixy.utils import classfactory
 
 if TYPE_CHECKING:
     from sympy import Symbol
@@ -50,7 +51,7 @@ class Terms[C: (float, complex, Sign, ComplexSign, Expr)](OperatorTerms[ImplT, S
     another collection.
     """
 
-    term_type: type[Term[C]]
+    term_type: classfactory[Term[C]] = classfactory()
 
 
 class SignTerms(Terms[Sign]):

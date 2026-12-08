@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING
 from zixy._zixy import Modes
 from zixy.container.strings import Strings as BaseStrings
 from zixy.fermion._string import String  # noqa: TC001 (runtime type hints)
+from zixy.utils import classfactory
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -39,7 +40,7 @@ class Strings[ImplT: FermionArray, SpecT, ElemT](BaseStrings[ImplT, SpecT]):
     contiguous Rust-bound data object, or a view on a slice of the elements in another collection.
     """
 
-    string_type: type[String[ImplT, SpecT, ElemT]]
+    string_type: classfactory[String[ImplT, SpecT, ElemT]] = classfactory()
 
     def __init__(self, modes: int | Modes = 0, *, size: int = 0):
         """Initialize the string array.

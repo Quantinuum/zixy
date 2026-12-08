@@ -35,6 +35,7 @@ from zixy.fermion.operator.general._terms import (
     SymbolicTerms,
     Terms,  # noqa: TC001 (runtime type hints)
 )
+from zixy.utils import classfactory
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -59,7 +60,7 @@ class TermSet[C: (float, complex, Sign, ComplexSign, Expr)](
         are not.
     """
 
-    terms_type: type[Terms[C]]
+    terms_type: classfactory[Terms[C]] = classfactory()
 
     def __init__(self, modes: int | Modes = 0, *, max_string_len: int = 0):
         """Initialize the term set.

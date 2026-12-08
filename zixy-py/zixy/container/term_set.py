@@ -29,7 +29,7 @@ from zixy.container.serialization import SerializableContainer
 from zixy.container.string import String
 from zixy.container.strings import Strings
 from zixy.container.term import Term
-from zixy.utils import classproperty
+from zixy.utils import classfactory, classproperty
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
@@ -62,7 +62,7 @@ class TermSet[ImplT: ImplArray, SpecT, C: (float, complex, Sign, ComplexSign, Ex
         are not.
     """
 
-    terms_type: type[Terms[ImplT, SpecT, C]]
+    terms_type: classfactory[Terms[ImplT, SpecT, C]] = classfactory()
 
     _impl: _TermData[ImplT, SpecT, C]
     _string_set: StringSet[ImplT, SpecT]
@@ -678,9 +678,9 @@ class TermSet[ImplT: ImplArray, SpecT, C: (float, complex, Sign, ComplexSign, Ex
         except (TypeError, ValueError) as e:
             raise TypeError(f"Cannot convert {type(self)} into unsupported target type {t}.") from e
 
-    def to_terms(self) -> Terms[ImplT, SpecT, C]:
+    def to_terms[TermsT: Terms[Any, Any, Any]](self: _HasTermsType[TermsT]) -> TermsT:
         """Get a collection of terms containing the same data as ``self``."""
-        return self.terms_type._create(self._impl.clone())
+        return self.terms_type._create(cast("TermSet[Any, Any, Any]", self)._impl.clone())
 
     def to_dataframe(self) -> pd.DataFrame:
         """Convert ``self`` to a :class:`~pandas.DataFrame`."""

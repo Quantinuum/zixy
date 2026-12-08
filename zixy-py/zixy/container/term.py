@@ -28,7 +28,7 @@ from zixy.container.serialization import SerializableContainer, check_schema_ver
 from zixy.container.string import String
 from zixy.container.strings import Strings  # noqa: TC001 (runtime type hints)
 from zixy.container.utils import _coeffs_from_str, _parse_term_str
-from zixy.utils import classproperty, slice_index
+from zixy.utils import classfactory, classproperty, slice_index
 
 if TYPE_CHECKING:
     from zixy._zixy import ImplArray
@@ -64,8 +64,8 @@ class Term[ImplT: ImplArray, SpecT, C: (float, complex, Sign, ComplexSign, Expr)
     a view on an element in another collection.
     """
 
-    coeffs_type: type[Coeffs[C]]
-    strings_type: type[Strings[ImplT, SpecT]]
+    coeffs_type: classfactory[Coeffs[C]] = classfactory()
+    strings_type: classfactory[Strings[ImplT, SpecT]] = classfactory()
 
     _impl: _TermData[ImplT, SpecT, C]
     _index: int | None

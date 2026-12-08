@@ -23,6 +23,7 @@ from sympy import Expr
 from zixy.container.coeff import ComplexSign, Sign
 from zixy.fermion._term_set import TermSet as FermionTermSet
 from zixy.fermion.operator._terms import Terms  # noqa: TC001 (runtime type hints)
+from zixy.utils import classfactory
 
 if TYPE_CHECKING:
     from zixy._zixy import FermionArray
@@ -33,4 +34,4 @@ class TermSet[ImplT: FermionArray, SpecT, C: (float, complex, Sign, ComplexSign,
 ):
     """A collection of unique terms consisting of fermionic ladder-operator strings."""
 
-    terms_type: type[Terms[ImplT, SpecT, C, ElemT]]
+    terms_type: classfactory[Terms[ImplT, SpecT, C, ElemT]] = classfactory()

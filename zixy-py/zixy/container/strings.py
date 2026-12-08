@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING, Any, Self, cast, overload
 from zixy.container.base import Representable, ViewableSequence, requires_ownership
 from zixy.container.serialization import SerializableContainer
 from zixy.container.string import String
-from zixy.utils import slice_index_gen, slice_len, slice_of_slice, slice_to_tuple
+from zixy.utils import classfactory, slice_index_gen, slice_len, slice_of_slice, slice_to_tuple
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator, Sequence
@@ -43,7 +43,7 @@ class Strings[ImplT: ImplArray, SpecT](
     Rust-bound data object, or a view on a slice of the elements in another collection.
     """
 
-    string_type: type[String[ImplT, SpecT]]
+    string_type: classfactory[String[ImplT, SpecT]] = classfactory()
 
     _impl: ImplT
 

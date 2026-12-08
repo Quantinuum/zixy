@@ -79,7 +79,8 @@ class _HasCoeffs[Cs](Protocol):
 class _HasCoeffsType[Cs](Protocol):
     """A container exposing its coefficient-collection factory."""
 
-    coeffs_type: type[Cs]
+    @property
+    def coeffs_type(self) -> type[Cs]: ...
 
 
 class _HasCoeffType[C](Protocol):

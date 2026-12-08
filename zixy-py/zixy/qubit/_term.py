@@ -24,6 +24,7 @@ from zixy._zixy import Qubits  # noqa: TC001 (required for sphinx)
 from zixy.container.coeff import ComplexSign, Sign
 from zixy.container.data import TermData
 from zixy.container.term import Term as TermBase
+from zixy.utils import classfactory
 
 if TYPE_CHECKING:
     from zixy._zixy import QubitArray
@@ -41,7 +42,7 @@ class Term[ImplT: QubitArray[Any, Any], SpecT, C: (float, complex, Sign, Complex
     instance, or a view on an element in another collection.
     """
 
-    strings_type: type[Strings[ImplT, SpecT, ElemT]]
+    strings_type: classfactory[Strings[ImplT, SpecT, ElemT]] = classfactory()
 
     def __init__(
         self,

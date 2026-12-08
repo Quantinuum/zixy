@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING
 from zixy._zixy import Modes
 from zixy.container.string_set import StringSet as BaseStringSet
 from zixy.fermion._strings import Strings  # noqa: TC001 (runtime type hints)
+from zixy.utils import classfactory
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -37,7 +38,7 @@ class StringSet[ImplT: FermionArray, SpecT, ElemT](BaseStringSet[ImplT, SpecT]):
     perform set-like operations on them.
     """
 
-    strings_type: type[Strings[ImplT, SpecT, ElemT]]
+    strings_type: classfactory[Strings[ImplT, SpecT, ElemT]] = classfactory()
 
     def __init__(self, modes: int | Modes = 0):
         """Initialize the string set.

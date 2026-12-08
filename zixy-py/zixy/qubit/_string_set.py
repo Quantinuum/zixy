@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING, Any, Self
 from zixy._zixy import Qubits
 from zixy.container.string_set import StringSet as BaseStringSet
 from zixy.qubit._strings import Strings  # noqa: TC001 (runtime type hints)
+from zixy.utils import classfactory
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -36,7 +37,7 @@ class StringSet[ImplT: QubitArray[Any, Any], SpecT, ElemT](BaseStringSet[ImplT, 
     perform set-like operations on them.
     """
 
-    strings_type: type[Strings[ImplT, SpecT, ElemT]]
+    strings_type: classfactory[Strings[ImplT, SpecT, ElemT]] = classfactory()
 
     def __init__(self, qubits: int | Qubits = 0):
         """Initialize the string set.

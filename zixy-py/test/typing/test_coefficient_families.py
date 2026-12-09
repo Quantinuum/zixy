@@ -132,13 +132,13 @@ def test_symbolic_sum_substitution_inference() -> None:
         pass
 
     class CustomTerm(zqo.SymbolicTerm):
-        coeffs_type = CustomCoeffs
+        coeffs_type: type[CustomCoeffs] = CustomCoeffs
 
     class CustomTerms(zqo.SymbolicTerms):
-        term_type = CustomTerm
+        term_type: type[CustomTerm] = CustomTerm
 
     class CustomSum(zqo.SymbolicTermSum):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     source = CustomSum.from_iterable([("X0", sympify("x"))], 2)
     result = source.subs({"x": 2})
@@ -630,16 +630,16 @@ def test_zqo_custom_coefficient_factory() -> None:
         pass
 
     class CustomTerm(zqo.RealTerm):
-        coeffs_type = CustomCoeffs
+        coeffs_type: type[CustomCoeffs] = CustomCoeffs
 
     class CustomTerms(zqo.RealTerms):
-        term_type = CustomTerm
+        term_type: type[CustomTerm] = CustomTerm
 
     class CustomSet(zqo.RealTermSet):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     class CustomSum(zqo.RealTermSum):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     class DerivedTerms(CustomTerms):
         pass
@@ -688,16 +688,16 @@ def test_zqs_custom_coefficient_factory() -> None:
         pass
 
     class CustomTerm(zqs.RealTerm):
-        coeffs_type = CustomCoeffs
+        coeffs_type: type[CustomCoeffs] = CustomCoeffs
 
     class CustomTerms(zqs.RealTerms):
-        term_type = CustomTerm
+        term_type: type[CustomTerm] = CustomTerm
 
     class CustomSet(zqs.RealTermSet):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     class CustomSum(zqs.RealTermSum):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     class DerivedTerms(CustomTerms):
         pass
@@ -746,16 +746,16 @@ def test_zfog_custom_coefficient_factory() -> None:
         pass
 
     class CustomTerm(zfog.RealTerm):
-        coeffs_type = CustomCoeffs
+        coeffs_type: type[CustomCoeffs] = CustomCoeffs
 
     class CustomTerms(zfog.RealTerms):
-        term_type = CustomTerm
+        term_type: type[CustomTerm] = CustomTerm
 
     class CustomSet(zfog.RealTermSet):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     class CustomSum(zfog.RealTermSum):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     class DerivedTerms(CustomTerms):
         pass
@@ -804,16 +804,16 @@ def test_zfon_custom_coefficient_factory() -> None:
         pass
 
     class CustomTerm(zfon.RealTerm):
-        coeffs_type = CustomCoeffs
+        coeffs_type: type[CustomCoeffs] = CustomCoeffs
 
     class CustomTerms(zfon.RealTerms):
-        term_type = CustomTerm
+        term_type: type[CustomTerm] = CustomTerm
 
     class CustomSet(zfon.RealTermSet):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     class CustomSum(zfon.RealTermSum):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     class DerivedTerms(CustomTerms):
         pass
@@ -862,16 +862,16 @@ def test_zfs_custom_coefficient_factory() -> None:
         pass
 
     class CustomTerm(zfs.RealTerm):
-        coeffs_type = CustomCoeffs
+        coeffs_type: type[CustomCoeffs] = CustomCoeffs
 
     class CustomTerms(zfs.RealTerms):
-        term_type = CustomTerm
+        term_type: type[CustomTerm] = CustomTerm
 
     class CustomSet(zfs.RealTermSet):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     class CustomSum(zfs.RealTermSum):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     class DerivedTerms(CustomTerms):
         pass
@@ -923,13 +923,13 @@ def test_coefficient_storage_matches_factory() -> None:
         pass
 
     class CustomTerm(zqo.RealTerm):
-        coeffs_type = CustomCoeffs
+        coeffs_type: type[CustomCoeffs] = CustomCoeffs
 
     class CustomTerms(zqo.RealTerms):
-        term_type = CustomTerm
+        term_type: type[CustomTerm] = CustomTerm
 
     class CustomSet(zqo.RealTermSet):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     # A stored subclass is valid, and coeffs_type must return that actual subclass.
     data = TermData(zqo.Strings(2, size=1), DerivedCoeffs(size=1))

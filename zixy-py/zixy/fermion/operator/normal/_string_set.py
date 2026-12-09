@@ -34,7 +34,7 @@ class StringSet(OperatorStringSet[ImplT, SpecT, ElemT]):
     unique strings and perform set-like operations on them.
     """
 
-    strings_type = Strings
+    strings_type: type[Strings] = Strings
 
     def to_dict(self) -> SerializedContainer:
         """Return a JSON-serializable dictionary representation of ``self``.

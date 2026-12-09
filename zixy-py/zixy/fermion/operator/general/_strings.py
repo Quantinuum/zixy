@@ -43,7 +43,7 @@ class Strings(OperatorStrings[ImplT, SpecT, ElemT]):
     another collection.
     """
 
-    string_type = String
+    string_type: type[String] = String
 
     def __init__(self, modes: int | Modes = 0, *, size: int = 0, max_string_len: int = 0):
         """Initialize the string array.

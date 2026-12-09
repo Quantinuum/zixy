@@ -37,7 +37,7 @@ class Strings(OperatorStrings[ImplT, SpecT, ElemT]):
     in another collection.
     """
 
-    string_type = String
+    string_type: type[String] = String
 
     @classmethod
     def _set_type(cls) -> type[zfon.StringSet]:

@@ -115,7 +115,7 @@ class Term[C: (float, complex, Sign, ComplexSign, Expr)](
     instance, or a view on an element in another collection.
     """
 
-    strings_type = Strings
+    strings_type: type[Strings] = Strings
 
     def __imul__(self, rhs: Coeff | String | Term[C]) -> Self:
         """In-place multiplication of ``self`` by ``rhs``."""
@@ -179,7 +179,7 @@ class SignTerm(Term[Sign]):
     another collection.
     """
 
-    coeffs_type = SignCoeffs
+    coeffs_type: type[SignCoeffs] = SignCoeffs
 
     @overload
     def __mul__(self, other: Sign) -> SignTerm: ...
@@ -260,7 +260,7 @@ class ComplexSignTerm(Term[ComplexSign]):
     element in another collection.
     """
 
-    coeffs_type = ComplexSignCoeffs
+    coeffs_type: type[ComplexSignCoeffs] = ComplexSignCoeffs
 
     @overload
     def __mul__(self, other: Sign) -> ComplexSignTerm: ...
@@ -341,7 +341,7 @@ class RealTerm(Term[float]):
     collection.
     """
 
-    coeffs_type = RealCoeffs
+    coeffs_type: type[RealCoeffs] = RealCoeffs
 
     @overload
     def __mul__(self, other: Sign) -> RealTerm: ...
@@ -422,7 +422,7 @@ class ComplexTerm(Term[complex]):
     collection.
     """
 
-    coeffs_type = ComplexCoeffs
+    coeffs_type: type[ComplexCoeffs] = ComplexCoeffs
 
     @overload
     def __mul__(self, other: Sign) -> ComplexTerm: ...
@@ -503,7 +503,7 @@ class SymbolicTerm(Term[Expr]):
     collection.
     """
 
-    coeffs_type = SymbolicCoeffs
+    coeffs_type: type[SymbolicCoeffs] = SymbolicCoeffs
 
     @overload
     def __mul__(self, other: Sign) -> SymbolicTerm: ...

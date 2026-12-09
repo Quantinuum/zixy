@@ -40,7 +40,7 @@ class StringSet(OperatorStringSet[ImplT, SpecT, ElemT]):
     strings and perform set-like operations on them.
     """
 
-    strings_type = Strings
+    strings_type: type[Strings] = Strings
 
     def __init__(self, modes: int | Modes = 0, *, max_string_len: int = 0):
         """Initialize the string set.

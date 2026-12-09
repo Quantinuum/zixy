@@ -122,7 +122,7 @@ class RealTermSum(NumericTermSum[NormalFermionOperatorArray, StringSpec, float],
         are not.
     """
 
-    terms_type = RealTerms
+    terms_type: type[RealTerms] = RealTerms
 
     def is_hermitian(self, atol: float = 1e-10) -> bool:
         """Check whether ``self`` is Hermitian within the given tolerance."""
@@ -319,7 +319,7 @@ class ComplexTermSum(
         are not.
     """
 
-    terms_type = ComplexTerms
+    terms_type: type[ComplexTerms] = ComplexTerms
 
     def is_hermitian(self, atol: float = 1e-10) -> bool:
         """Check whether ``self`` is Hermitian within the given tolerance."""
@@ -510,7 +510,7 @@ class SymbolicTermSum(SymbolicTermSumBase[ImplT, SpecT], TermSum[Expr]):
         are not.
     """
 
-    terms_type = SymbolicTerms
+    terms_type: type[SymbolicTerms] = SymbolicTerms
 
     def mat_elem(self, bra: State, ket: State) -> Expr:
         """Evaluate the matrix element of ``self`` between a bra and ket state.

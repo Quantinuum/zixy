@@ -25,6 +25,7 @@ from zixy.container.coeff import ComplexSign, Sign
 from zixy.container.term_set import TermSet as TermSetBase
 from zixy.fermion._string import _check_modes_compatibility
 from zixy.fermion._terms import Terms  # noqa: TC001 (runtime type hints)
+from zixy.utils import classfactory
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -48,7 +49,7 @@ class TermSet[ImplT: FermionArray, SpecT, C: (float, complex, Sign, ComplexSign,
         are not.
     """
 
-    terms_type: type[Terms[ImplT, SpecT, C, ElemT]]
+    terms_type: classfactory[Terms[ImplT, SpecT, C, ElemT]] = classfactory()
 
     def __init__(self, modes: int | Modes = 0):
         """Initialize the term set.

@@ -25,6 +25,18 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterator
 
 
+class classfactory[T]:
+    """Declare a factory supplied as a class attribute by concrete subclasses."""
+
+    def __set_name__(self, owner: type, name: str) -> None:
+        """Record the factory name for lookup errors."""
+        self.name = name
+
+    def __get__(self, instance: object, owner: type) -> type[T]:
+        """Report an unset factory when a subclass inherits the declaration."""
+        raise AttributeError(f"{owner.__qualname__} must define {self.name}")
+
+
 class classproperty[Owner, R]:
     """Evaluate a getter on the concrete owner for class and instance access."""
 

@@ -116,6 +116,8 @@ def test_qubit_operator_overridden_factories() -> None:
     assert_type(terms.string_type, type[CustomString])
     assert_type(total.strings, CustomStrings)
     assert_type(next(iter(total)), CustomTerm)
+    assert_type(total.to_terms(), CustomTerms)
+    assert_type(total.to_terms()[0].string, CustomString)
     assert_type(total.strings_type, type[CustomStrings])
     assert_type(total.string_type, type[CustomString])
 

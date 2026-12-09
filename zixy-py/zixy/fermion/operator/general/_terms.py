@@ -37,6 +37,7 @@ from zixy.fermion.operator.general._term import (
     Term,  # noqa: TC001 (runtime type hints)
     _max_string_len_from_source,
 )
+from zixy.utils import classfactory
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -57,7 +58,7 @@ class Terms[C: (float, complex, Sign, ComplexSign, Expr)](OperatorTerms[ImplT, S
     another collection.
     """
 
-    term_type: type[Term[C]]
+    term_type: classfactory[Term[C]] = classfactory()
 
     def __init__(self, modes: int | Modes = 0, *, size: int = 0, max_string_len: int = 0):
         """Initialize the term array.

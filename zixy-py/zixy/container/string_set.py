@@ -23,6 +23,7 @@ from zixy.container.base import Representable
 from zixy.container.serialization import SerializableContainer
 from zixy.container.string import String
 from zixy.container.strings import Strings
+from zixy.utils import classfactory
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
@@ -44,7 +45,7 @@ class StringSet[ImplT: ImplArray, SpecT](Representable, SerializableContainer):
     set-like operations on them.
     """
 
-    strings_type: type[Strings[ImplT, SpecT]]
+    strings_type: classfactory[Strings[ImplT, SpecT]] = classfactory()
     map_type: type[Map] = Map
 
     _impl: ImplT

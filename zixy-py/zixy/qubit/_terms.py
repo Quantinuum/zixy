@@ -25,6 +25,7 @@ from zixy.container.coeff import ComplexSign, Sign
 from zixy.container.data import TermData
 from zixy.container.terms import Terms as TermsBase
 from zixy.qubit._term import Term  # noqa: TC001 (runtime type hints)
+from zixy.utils import classfactory
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -47,7 +48,7 @@ class Terms[
     view on a slice of the elements in another collection.
     """
 
-    term_type: type[Term[ImplT, SpecT, C, ElemT]]
+    term_type: classfactory[Term[ImplT, SpecT, C, ElemT]] = classfactory()
 
     def __init__(self, qubits: int | Qubits = 0, *, size: int = 0):
         """Initialize the term array.

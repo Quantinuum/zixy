@@ -30,7 +30,14 @@ from zixy.container.string import String
 from zixy.container.strings import Strings
 from zixy.container.term import Term
 from zixy.container.utils import _coeffs_from_str, _parse_term_str
-from zixy.utils import DEFAULT_ATOL, DEFAULT_RTOL, classproperty, slice_index_gen, slice_of_slice
+from zixy.utils import (
+    DEFAULT_ATOL,
+    DEFAULT_RTOL,
+    classfactory,
+    classproperty,
+    slice_index_gen,
+    slice_of_slice,
+)
 
 if TYPE_CHECKING:
     import builtins
@@ -59,7 +66,7 @@ class Terms[ImplT: ImplArray, SpecT, C: (float, complex, Sign, ComplexSign, Expr
     a slice of the elements in another collection.
     """
 
-    term_type: type[Term[ImplT, SpecT, C]]
+    term_type: classfactory[Term[ImplT, SpecT, C]] = classfactory()
 
     _impl: _TermData[ImplT, SpecT, C]
 

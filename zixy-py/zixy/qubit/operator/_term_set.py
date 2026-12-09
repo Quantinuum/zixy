@@ -30,6 +30,7 @@ from zixy.qubit.operator._terms import (
     SymbolicTerms,
     Terms,  # noqa: TC001 (runtime type hints)
 )
+from zixy.utils import classfactory
 
 
 class TermSet[C: (float, complex, Sign, ComplexSign, Expr)](
@@ -45,7 +46,7 @@ class TermSet[C: (float, complex, Sign, ComplexSign, Expr)](
         are not.
     """
 
-    terms_type: type[Terms[C]]
+    terms_type: classfactory[Terms[C]] = classfactory()
 
 
 class SignTermSet(TermSet[Sign]):

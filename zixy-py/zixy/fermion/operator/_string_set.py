@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING
 
 from zixy.fermion._string_set import StringSet as FermionStringSet
 from zixy.fermion.operator._strings import Strings  # noqa: TC001 (runtime type hints)
+from zixy.utils import classfactory
 
 if TYPE_CHECKING:
     from zixy._zixy import FermionArray
@@ -28,4 +29,4 @@ if TYPE_CHECKING:
 class StringSet[ImplT: FermionArray, SpecT, ElemT](FermionStringSet[ImplT, SpecT, ElemT]):
     """A collection of unique fermionic ladder-operator strings."""
 
-    strings_type: type[Strings[ImplT, SpecT, ElemT]]
+    strings_type: classfactory[Strings[ImplT, SpecT, ElemT]] = classfactory()

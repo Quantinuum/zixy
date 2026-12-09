@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING, Any, Self
 from zixy._zixy import Qubits
 from zixy.container.strings import Strings as BaseStrings
 from zixy.qubit._string import String  # noqa: TC001 (runtime type hints)
+from zixy.utils import classfactory
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -36,7 +37,7 @@ class Strings[ImplT: QubitArray[Any, Any], SpecT, ElemT](BaseStrings[ImplT, Spec
     contiguous Rust-bound data object, or a view on a slice of the elements in another collection.
     """
 
-    string_type: type[String[ImplT, SpecT, ElemT]]
+    string_type: classfactory[String[ImplT, SpecT, ElemT]] = classfactory()
 
     def __init__(self, qubits: int | Qubits = 0, *, size: int = 0):
         """Initialize the string array.

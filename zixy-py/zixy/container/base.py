@@ -34,6 +34,7 @@ if TYPE_CHECKING:
     from typing import Any, Concatenate, Self
 
     from zixy.container.coeffs import Coeffs
+    from zixy.container.data import _TermData
 
 
 class _Indexable[T](Protocol):
@@ -79,7 +80,8 @@ class _HasCoeffs[Cs](Protocol):
 class _HasCoeffsType[Cs](Protocol):
     """A container exposing its coefficient-collection factory."""
 
-    coeffs_type: type[Cs]
+    @property
+    def coeffs_type(self) -> type[Cs]: ...
 
 
 class _HasCoeffType[C](Protocol):
@@ -125,6 +127,13 @@ class _HasTermsType[TermsT](Protocol):
 
     @property
     def terms_type(self) -> type[TermsT]: ...
+
+
+class _TermSetData[TermsT](_HasTermsType[TermsT], Protocol):
+    """A term-set factory and the data used to construct its term collection."""
+
+    @property
+    def _impl(self) -> _TermData[Any, Any, Any]: ...
 
 
 class _TermCoeffsView[Cs](_HasTermType[_HasCoeffsType[Cs]], Protocol):

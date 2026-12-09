@@ -23,6 +23,7 @@ from sympy import Expr
 
 from zixy.container.coeff import ComplexSign, Sign
 from zixy.fermion._term import Term as FermionTerm
+from zixy.utils import classfactory
 
 if TYPE_CHECKING:
     from zixy._zixy import FermionArray
@@ -47,7 +48,7 @@ class Term[ImplT: FermionArray, SpecT, C: (float, complex, Sign, ComplexSign, Ex
 ):
     """A term consisting of a fermionic ladder-operator string and a coefficient."""
 
-    strings_type: type[OperatorStrings[ImplT, SpecT, ElemT]]
+    strings_type: classfactory[OperatorStrings[ImplT, SpecT, ElemT]] = classfactory()
 
     @abstractmethod
     def dagger(self) -> None:

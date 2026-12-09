@@ -29,6 +29,7 @@ from zixy.fermion.state._terms import (
     SymbolicTerms,
     Terms,  # noqa: TC001 (runtime type hints)
 )
+from zixy.utils import classfactory
 
 
 class TermSet[C: (float, complex, Sign, ComplexSign, Expr)](FermionTermSet[ImplT, SpecT, C, ElemT]):
@@ -42,7 +43,7 @@ class TermSet[C: (float, complex, Sign, ComplexSign, Expr)](FermionTermSet[ImplT
         are not.
     """
 
-    terms_type: type[Terms[C]]
+    terms_type: classfactory[Terms[C]] = classfactory()
 
 
 class SignTermSet(TermSet[Sign]):

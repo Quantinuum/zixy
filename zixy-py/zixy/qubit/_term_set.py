@@ -25,6 +25,7 @@ from zixy.container.coeff import ComplexSign, Sign
 from zixy.container.term_set import TermSet as TermSetBase
 from zixy.qubit._string import _check_qubits_compatibility
 from zixy.qubit._terms import Terms  # noqa: TC001 (runtime type hints)
+from zixy.utils import classfactory
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -51,7 +52,7 @@ class TermSet[
         are not.
     """
 
-    terms_type: type[Terms[ImplT, SpecT, C, ElemT]]
+    terms_type: classfactory[Terms[ImplT, SpecT, C, ElemT]] = classfactory()
 
     def __init__(self, qubits: int | Qubits = 0):
         """Initialize the term set.

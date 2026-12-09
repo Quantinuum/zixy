@@ -41,6 +41,7 @@ if TYPE_CHECKING:
         _HasTermsType,
         _HasTermType,
         _TermSetCoeffs,
+        _TermSetData,
     )
     from zixy.container.data import _TermData
     from zixy.container.serialization import SerializedContainer
@@ -678,9 +679,9 @@ class TermSet[ImplT: ImplArray, SpecT, C: (float, complex, Sign, ComplexSign, Ex
         except (TypeError, ValueError) as e:
             raise TypeError(f"Cannot convert {type(self)} into unsupported target type {t}.") from e
 
-    def to_terms[TermsT: Terms[Any, Any, Any]](self: _HasTermsType[TermsT]) -> TermsT:
+    def to_terms[TermsT: Terms[Any, Any, Any]](self: _TermSetData[TermsT]) -> TermsT:
         """Get a collection of terms containing the same data as ``self``."""
-        return self.terms_type._create(cast("TermSet[Any, Any, Any]", self)._impl.clone())
+        return self.terms_type._create(self._impl.clone())
 
     def to_dataframe(self) -> pd.DataFrame:
         """Convert ``self`` to a :class:`~pandas.DataFrame`."""

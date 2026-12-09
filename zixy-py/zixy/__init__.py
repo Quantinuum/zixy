@@ -19,7 +19,7 @@ algebraic objects.
 """
 
 # x-release-please-start-version
-__version__ = "0.4.5"
+__version__ = "0.5.0-rc.3"
 # x-release-please-end
 
 from zixy import container

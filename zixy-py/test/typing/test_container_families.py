@@ -31,6 +31,9 @@ def test_qubit_operator_relationships() -> None:
     assert_type(zqo.SymbolicTerms(2, size=1)[0], zqo.SymbolicTerm)
     assert_type(total.strings, zqo.Strings)
     assert_type(next(iter(total)), zqo.RealTerm)
+    assert_type(list(total), list[zqo.RealTerm])
+    assert_type(next(iter(total)).string, zqo.String)
+    assert_type(total.to_terms(), zqo.RealTerms)
     assert_type(string_set.to_strings(), zqo.Strings)
     assert_type(next(iter(string_set)), zqo.String)
 
@@ -72,6 +75,9 @@ def test_qubit_state_relationships() -> None:
     assert_type(zqs.SymbolicTerms(2, size=1)[0], zqs.SymbolicTerm)
     assert_type(total.strings, zqs.Strings)
     assert_type(next(iter(total)), zqs.RealTerm)
+    assert_type(list(total), list[zqs.RealTerm])
+    assert_type(next(iter(total)).string, zqs.String)
+    assert_type(total.to_terms(), zqs.RealTerms)
     assert_type(string_set.to_strings(), zqs.Strings)
     assert_type(next(iter(string_set)), zqs.String)
 
@@ -113,6 +119,9 @@ def test_fermion_general_relationships() -> None:
     assert_type(zfog.SymbolicTerms(2, size=1)[0], zfog.SymbolicTerm)
     assert_type(total.strings, zfog.Strings)
     assert_type(next(iter(total)), zfog.RealTerm)
+    assert_type(list(total), list[zfog.RealTerm])
+    assert_type(next(iter(total)).string, zfog.String)
+    assert_type(total.to_terms(), zfog.RealTerms)
     assert_type(string_set.to_strings(), zfog.Strings)
     assert_type(next(iter(string_set)), zfog.String)
 
@@ -154,6 +163,9 @@ def test_fermion_normal_relationships() -> None:
     assert_type(zfon.SymbolicTerms(2, size=1)[0], zfon.SymbolicTerm)
     assert_type(total.strings, zfon.Strings)
     assert_type(next(iter(total)), zfon.RealTerm)
+    assert_type(list(total), list[zfon.RealTerm])
+    assert_type(next(iter(total)).string, zfon.String)
+    assert_type(total.to_terms(), zfon.RealTerms)
     assert_type(string_set.to_strings(), zfon.Strings)
     assert_type(next(iter(string_set)), zfon.String)
 
@@ -195,6 +207,9 @@ def test_fermion_state_relationships() -> None:
     assert_type(zfs.SymbolicTerms(2, size=1)[0], zfs.SymbolicTerm)
     assert_type(total.strings, zfs.Strings)
     assert_type(next(iter(total)), zfs.RealTerm)
+    assert_type(list(total), list[zfs.RealTerm])
+    assert_type(next(iter(total)).string, zfs.String)
+    assert_type(total.to_terms(), zfs.RealTerms)
     assert_type(string_set.to_strings(), zfs.Strings)
     assert_type(next(iter(string_set)), zfs.String)
 

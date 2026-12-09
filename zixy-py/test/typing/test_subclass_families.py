@@ -19,7 +19,7 @@ def test_extend_preserves_subclass_types() -> None:
             return CustomStringSet
 
     class CustomStringSet(zqo.StringSet):
-        strings_type = CustomStrings
+        strings_type: type[CustomStrings] = CustomStrings
 
     class CustomTerms(zqo.RealTerms):
         pass
@@ -71,7 +71,7 @@ def test_qubit_operator_overridden_factories() -> None:
         pass
 
     class CustomStrings(zqo.Strings):
-        string_type = CustomString
+        string_type: type[CustomString] = CustomString
 
         @classmethod
         def _set_type(cls) -> type[CustomStringSet]:
@@ -81,16 +81,16 @@ def test_qubit_operator_overridden_factories() -> None:
             return "custom strings"
 
     class CustomStringSet(zqo.StringSet):
-        strings_type = CustomStrings
+        strings_type: type[CustomStrings] = CustomStrings
 
     class CustomTerm(zqo.RealTerm):
-        strings_type = CustomStrings
+        strings_type: type[CustomStrings] = CustomStrings
 
     class CustomTerms(zqo.RealTerms):
-        term_type = CustomTerm
+        term_type: type[CustomTerm] = CustomTerm
 
     class CustomSum(zqo.RealTermSum):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     class DerivedTerms(CustomTerms):
         pass
@@ -167,7 +167,7 @@ def test_qubit_operator_overridden_factories() -> None:
     assert adopted.strings.custom_marker() == "custom strings"
 
     class CustomSet(zqo.RealTermSet):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     custom_set = CustomSet.from_terms(terms)
     assert_type(custom_set.strings, CustomStrings)
@@ -236,7 +236,7 @@ def test_qubit_state_overridden_factories() -> None:
         pass
 
     class CustomStrings(zqs.Strings):
-        string_type = CustomString
+        string_type: type[CustomString] = CustomString
 
         @classmethod
         def _set_type(cls) -> type[CustomStringSet]:
@@ -246,16 +246,16 @@ def test_qubit_state_overridden_factories() -> None:
             return "custom strings"
 
     class CustomStringSet(zqs.StringSet):
-        strings_type = CustomStrings
+        strings_type: type[CustomStrings] = CustomStrings
 
     class CustomTerm(zqs.RealTerm):
-        strings_type = CustomStrings
+        strings_type: type[CustomStrings] = CustomStrings
 
     class CustomTerms(zqs.RealTerms):
-        term_type = CustomTerm
+        term_type: type[CustomTerm] = CustomTerm
 
     class CustomSum(zqs.RealTermSum):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     class DerivedTerms(CustomTerms):
         pass
@@ -328,7 +328,7 @@ def test_qubit_state_overridden_factories() -> None:
     assert adopted.strings.custom_marker() == "custom strings"
 
     class CustomSet(zqs.RealTermSet):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     custom_set = CustomSet.from_terms(terms)
     assert_type(custom_set.strings, CustomStrings)
@@ -397,7 +397,7 @@ def test_fermion_general_overridden_factories() -> None:
         pass
 
     class CustomStrings(zfog.Strings):
-        string_type = CustomString
+        string_type: type[CustomString] = CustomString
 
         @classmethod
         def _set_type(cls) -> type[CustomStringSet]:
@@ -407,16 +407,16 @@ def test_fermion_general_overridden_factories() -> None:
             return "custom strings"
 
     class CustomStringSet(zfog.StringSet):
-        strings_type = CustomStrings
+        strings_type: type[CustomStrings] = CustomStrings
 
     class CustomTerm(zfog.RealTerm):
-        strings_type = CustomStrings
+        strings_type: type[CustomStrings] = CustomStrings
 
     class CustomTerms(zfog.RealTerms):
-        term_type = CustomTerm
+        term_type: type[CustomTerm] = CustomTerm
 
     class CustomSum(zfog.RealTermSum):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     class DerivedTerms(CustomTerms):
         pass
@@ -489,7 +489,7 @@ def test_fermion_general_overridden_factories() -> None:
     assert adopted.strings.custom_marker() == "custom strings"
 
     class CustomSet(zfog.RealTermSet):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     custom_set = CustomSet.from_terms(terms)
     assert_type(custom_set.strings, CustomStrings)
@@ -558,7 +558,7 @@ def test_fermion_normal_overridden_factories() -> None:
         pass
 
     class CustomStrings(zfon.Strings):
-        string_type = CustomString
+        string_type: type[CustomString] = CustomString
 
         @classmethod
         def _set_type(cls) -> type[CustomStringSet]:
@@ -568,16 +568,16 @@ def test_fermion_normal_overridden_factories() -> None:
             return "custom strings"
 
     class CustomStringSet(zfon.StringSet):
-        strings_type = CustomStrings
+        strings_type: type[CustomStrings] = CustomStrings
 
     class CustomTerm(zfon.RealTerm):
-        strings_type = CustomStrings
+        strings_type: type[CustomStrings] = CustomStrings
 
     class CustomTerms(zfon.RealTerms):
-        term_type = CustomTerm
+        term_type: type[CustomTerm] = CustomTerm
 
     class CustomSum(zfon.RealTermSum):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     class DerivedTerms(CustomTerms):
         pass
@@ -650,7 +650,7 @@ def test_fermion_normal_overridden_factories() -> None:
     assert adopted.strings.custom_marker() == "custom strings"
 
     class CustomSet(zfon.RealTermSet):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     custom_set = CustomSet.from_terms(terms)
     assert_type(custom_set.strings, CustomStrings)
@@ -719,7 +719,7 @@ def test_fermion_state_overridden_factories() -> None:
         pass
 
     class CustomStrings(zfs.Strings):
-        string_type = CustomString
+        string_type: type[CustomString] = CustomString
 
         @classmethod
         def _set_type(cls) -> type[CustomStringSet]:
@@ -729,16 +729,16 @@ def test_fermion_state_overridden_factories() -> None:
             return "custom strings"
 
     class CustomStringSet(zfs.StringSet):
-        strings_type = CustomStrings
+        strings_type: type[CustomStrings] = CustomStrings
 
     class CustomTerm(zfs.RealTerm):
-        strings_type = CustomStrings
+        strings_type: type[CustomStrings] = CustomStrings
 
     class CustomTerms(zfs.RealTerms):
-        term_type = CustomTerm
+        term_type: type[CustomTerm] = CustomTerm
 
     class CustomSum(zfs.RealTermSum):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     class DerivedTerms(CustomTerms):
         pass
@@ -811,7 +811,7 @@ def test_fermion_state_overridden_factories() -> None:
     assert adopted.strings.custom_marker() == "custom strings"
 
     class CustomSet(zfs.RealTermSet):
-        terms_type = CustomTerms
+        terms_type: type[CustomTerms] = CustomTerms
 
     custom_set = CustomSet.from_terms(terms)
     assert_type(custom_set.strings, CustomStrings)
@@ -857,7 +857,7 @@ def test_non_identity_filters_dispatch_to_overrides() -> None:
         pass
 
     class CustomStrings(zqo.Strings):
-        string_type = CustomString
+        string_type: type[CustomString] = CustomString
         lazy_calls = 0
         eager_calls = 0
 
@@ -874,7 +874,7 @@ def test_non_identity_filters_dispatch_to_overrides() -> None:
             return self[2:].clone()
 
     class CustomStringSet(zqo.StringSet):
-        strings_type = CustomStrings
+        strings_type: type[CustomStrings] = CustomStrings
 
     strings = CustomStrings.from_iterable(["X0", "Y0", "Z0"], 1)
     lazy = strings.iter_filter_non_identity()

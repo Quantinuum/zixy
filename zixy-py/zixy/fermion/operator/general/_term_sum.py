@@ -136,7 +136,7 @@ class RealTermSum(NumericTermSum[GeneralFermionOperatorArray, StringSpec, float]
         are not.
     """
 
-    terms_type = RealTerms
+    terms_type: type[RealTerms] = RealTerms
 
     @overload  # type: ignore[override]
     def __mul__(self, rhs: Coeff | Coeffs[float]) -> Self: ...
@@ -201,7 +201,7 @@ class ComplexTermSum(
         are not.
     """
 
-    terms_type = ComplexTerms
+    terms_type: type[ComplexTerms] = ComplexTerms
 
     @overload  # type: ignore[override]
     def __mul__(self, rhs: Coeff | Coeffs[complex]) -> Self: ...
@@ -266,4 +266,4 @@ class SymbolicTermSum(SymbolicTermSumBase[ImplT, SpecT], TermSum[Expr]):
         are not.
     """
 
-    terms_type = SymbolicTerms
+    terms_type: type[SymbolicTerms] = SymbolicTerms

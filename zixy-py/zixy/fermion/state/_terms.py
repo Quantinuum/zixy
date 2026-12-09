@@ -62,7 +62,7 @@ class SignTerms(Terms[Sign]):
     elements in another collection.
     """
 
-    term_type = SignTerm
+    term_type: type[SignTerm] = SignTerm
 
 
 class ComplexSignTerms(Terms[ComplexSign]):
@@ -74,7 +74,7 @@ class ComplexSignTerms(Terms[ComplexSign]):
     elements in another collection.
     """
 
-    term_type = ComplexSignTerm
+    term_type: type[ComplexSignTerm] = ComplexSignTerm
 
 
 class RealTerms(NumericTerms[FermionStateArray, StringSpec, float], Terms[float]):
@@ -86,7 +86,7 @@ class RealTerms(NumericTerms[FermionStateArray, StringSpec, float], Terms[float]
     another collection.
     """
 
-    term_type = RealTerm
+    term_type: type[RealTerm] = RealTerm
 
 
 class ComplexTerms(NumericTerms[FermionStateArray, StringSpec, complex], Terms[complex]):
@@ -98,7 +98,7 @@ class ComplexTerms(NumericTerms[FermionStateArray, StringSpec, complex], Terms[c
     another collection.
     """
 
-    term_type = ComplexTerm
+    term_type: type[ComplexTerm] = ComplexTerm
 
 
 class SymbolicTerms(Terms[Expr]):
@@ -110,7 +110,7 @@ class SymbolicTerms(Terms[Expr]):
     another collection.
     """
 
-    term_type = SymbolicTerm
+    term_type: type[SymbolicTerm] = SymbolicTerm
 
     @property
     def free_symbols(self) -> set[Symbol]:

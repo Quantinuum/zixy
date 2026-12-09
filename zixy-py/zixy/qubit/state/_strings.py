@@ -35,7 +35,7 @@ class Strings(StringsBase[ImplT, SpecT, ElemT]):
     a contiguous Rust-bound data object, or a view on a slice of the elements in another collection.
     """
 
-    string_type = String
+    string_type: type[String] = String
 
     @classmethod
     def _set_type(cls) -> type[zqs.StringSet]:

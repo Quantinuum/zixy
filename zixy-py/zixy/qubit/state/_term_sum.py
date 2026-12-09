@@ -62,7 +62,7 @@ class RealTermSum(NumericTermSum[QubitStateArray, StringSpec, float], TermSum[fl
         are not.
     """
 
-    terms_type = RealTerms
+    terms_type: type[RealTerms] = RealTerms
 
     def vdot(self, rhs: RealTermSum) -> float:
         """Compute the inner product of ``self`` with ``rhs``."""
@@ -137,7 +137,7 @@ class ComplexTermSum(NumericTermSum[QubitStateArray, StringSpec, complex], TermS
         are not.
     """
 
-    terms_type = ComplexTerms
+    terms_type: type[ComplexTerms] = ComplexTerms
 
     @property
     def real_part(self) -> RealTermSum:
@@ -226,7 +226,7 @@ class SymbolicTermSum(SymbolicTermSumBase[QubitStateArray, StringSpec], TermSum[
         are not.
     """
 
-    terms_type = SymbolicTerms
+    terms_type: type[SymbolicTerms] = SymbolicTerms
 
     def vdot(self, rhs: SymbolicTermSum) -> Expr:
         """Compute the inner product of ``self`` with ``rhs``."""

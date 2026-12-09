@@ -33,7 +33,7 @@ class StringSet(StringSetBase[ImplT, SpecT, ElemT]):
     and perform set-like operations on them.
     """
 
-    strings_type = Strings
+    strings_type: type[Strings] = Strings
 
     def to_dict(self) -> SerializedContainer:
         """Return a JSON-serializable dictionary representation of ``self``.

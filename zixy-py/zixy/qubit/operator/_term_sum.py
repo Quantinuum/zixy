@@ -138,7 +138,7 @@ class RealTermSum(NumericTermSum[QubitPauliArray, StringSpec, float], TermSum[fl
         are not.
     """
 
-    terms_type = RealTerms
+    terms_type: type[RealTerms] = RealTerms
 
     def __iadd__(self, rhs: RealTerm | Self) -> Self:  # type: ignore[override,misc]
         """In-place addition of ``self`` by ``rhs``."""
@@ -382,7 +382,7 @@ class ComplexTermSum(NumericTermSum[QubitPauliArray, StringSpec, complex], TermS
         are not.
     """
 
-    terms_type = ComplexTerms
+    terms_type: type[ComplexTerms] = ComplexTerms
 
     @property
     def real_part(self) -> RealTermSum:
@@ -579,7 +579,7 @@ class SymbolicTermSum(SymbolicTermSumBase[QubitPauliArray, StringSpec], TermSum[
         are not.
     """
 
-    terms_type = SymbolicTerms
+    terms_type: type[SymbolicTerms] = SymbolicTerms
 
     @overload  # type: ignore[override]
     def __mul__(self, other: Coeff) -> Self: ...

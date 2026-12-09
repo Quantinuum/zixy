@@ -135,7 +135,7 @@ class SignTermSet(TermSet[Sign]):
         are not.
     """
 
-    terms_type = SignTerms
+    terms_type: type[SignTerms] = SignTerms
 
 
 class ComplexSignTermSet(TermSet[ComplexSign]):
@@ -149,7 +149,7 @@ class ComplexSignTermSet(TermSet[ComplexSign]):
         are not.
     """
 
-    terms_type = ComplexSignTerms
+    terms_type: type[ComplexSignTerms] = ComplexSignTerms
 
 
 class RealTermSet(TermSet[float]):
@@ -163,7 +163,7 @@ class RealTermSet(TermSet[float]):
         are not.
     """
 
-    terms_type = RealTerms
+    terms_type: type[RealTerms] = RealTerms
 
 
 class ComplexTermSet(TermSet[complex]):
@@ -177,7 +177,7 @@ class ComplexTermSet(TermSet[complex]):
         are not.
     """
 
-    terms_type = ComplexTerms
+    terms_type: type[ComplexTerms] = ComplexTerms
 
 
 class SymbolicTermSet(TermSet[Expr]):
@@ -191,7 +191,7 @@ class SymbolicTermSet(TermSet[Expr]):
         are not.
     """
 
-    terms_type = SymbolicTerms
+    terms_type: type[SymbolicTerms] = SymbolicTerms
 
     def subs(self, values: dict[Symbol | str, Number | Expr]) -> SymbolicTermSet:
         """Apply a partial substitution of the symbols out of place.
